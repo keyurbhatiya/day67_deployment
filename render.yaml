@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: day67-python-render-app
+    env: python
+    plan: free
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.2
+      - key: APP_ENV
+        value: production
